@@ -1,0 +1,49 @@
+<svg width="1200" height="184" viewBox="0 0 1200 184" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Tomasz Tarłowski — Software &amp; Product Engineer · Formal Verification</title>
+  <desc id="desc">GitHub profile header banner (dark theme) for Tomasz Tarłowski.</desc>
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0.5" y="0.5" width="1199" height="183" rx="12"/>
+    </clipPath>
+    <linearGradient id="topAccent" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1199" height="183" rx="12" fill="#0D1117" stroke="#21262D"/>
+
+  <g clip-path="url(#cardClip)">
+    <g stroke="#161B22" stroke-width="1">
+      <line x1="0" y1="46" x2="1200" y2="46"/>
+      <line x1="0" y1="92" x2="1200" y2="92"/>
+      <line x1="0" y1="138" x2="1200" y2="138"/>
+      <line x1="160" y1="0" x2="160" y2="184"/>
+      <line x1="320" y1="0" x2="320" y2="184"/>
+      <line x1="480" y1="0" x2="480" y2="184"/>
+      <line x1="640" y1="0" x2="640" y2="184"/>
+      <line x1="800" y1="0" x2="800" y2="184"/>
+      <line x1="960" y1="0" x2="960" y2="184"/>
+      <line x1="1120" y1="0" x2="1120" y2="184"/>
+    </g>
+    <rect x="0" y="0" width="1200" height="2" fill="url(#topAccent)" opacity="0.8"/>
+  </g>
+
+  <text x="44" y="72" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.6">Tomasz Tarłowski</text>
+  <text x="44" y="108" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400">Software &amp; Product Engineer  ·  Formal Verification (Lean 4)</text>
+  <text x="44" y="146" fill="#6E7681" font-family="'SFMono-Regular', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12" letter-spacing="1.1">WARSAW, POLAND   ·   IVVO.PL   ·   EUVIC IT</text>
+
+  <line x1="788" y1="40" x2="788" y2="144" stroke="#21262D" stroke-width="1"/>
+
+  <g font-family="'SFMono-Regular', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13" fill="#C9D1D9">
+    <circle cx="818" cy="64" r="3.5" fill="#38BDF8"/>
+    <text x="832" y="68">Lean 4 · Mathlib · Formal Proofs</text>
+
+    <circle cx="818" cy="94" r="3.5" fill="#A78BFA"/>
+    <text x="832" y="98">TypeScript · Next.js · Node · SQL</text>
+
+    <circle cx="818" cy="124" r="3.5" fill="#34D399"/>
+    <text x="832" y="128">Swift (macOS) · Python · AI Tools</text>
+  </g>
+</svg>

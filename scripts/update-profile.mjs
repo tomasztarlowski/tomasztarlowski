@@ -5,6 +5,7 @@ const README_PATH = 'README.md';
 const COPY_PATH = 'data/project-copy.json';
 const START = '<!-- profile:public-work:start -->';
 const END = '<!-- profile:public-work:end -->';
+const EXCLUDED_REPOS = new Set([USERNAME, 'NEWIVVO', 'WiFi-ESP32--Scanner', 'proteaAI']);
 
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 
@@ -26,113 +27,99 @@ async function github(path) {
   return response.json();
 }
 
-function escapeHtml(value) {
+function escapeCell(value) {
   return String(value ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
+    .replaceAll('\n', ' ')
+    .replaceAll('|', '\\|')
+    .trim();
 }
 
-function formatDate(value) {
-  return new Intl.DateTimeFormat('pl-PL', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'Europe/Warsaw'
-  }).format(new Date(value));
-}
+function formatArtifacts(repo, override = {}) {
+  const parts = [];
+  const stack = override.stack || repo.language || 'Repository';
+  parts.push(escapeCell(stack));
 
-function chunk(items, size) {
-  const rows = [];
-  for (let index = 0; index < items.length; index += size) {
-    rows.push(items.slice(index, index + size));
+  if (override.linkUrl && override.linkLabel) {
+    parts.push(`[${escapeCell(override.linkLabel)}](${override.linkUrl})`);
+  } else if (repo.homepage) {
+    const label = repo.homepage.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    parts.push(`[${escapeCell(label)}](${repo.homepage})`);
   }
-  return rows;
+
+  if (repo.stargazers_count > 0) {
+    parts.push(`★ ${repo.stargazers_count}`);
+  }
+
+  return parts.join(' · ');
 }
 
-function repoMeta(repo, override) {
-  return [
-    override.type,
-    repo.language,
-    repo.stargazers_count ? `${repo.stargazers_count} ★` : null,
-    `akt. ${formatDate(repo.pushed_at || repo.updated_at)}`
-  ].filter(Boolean);
+function renderRow(repo, override = {}) {
+  const name = `[**${escapeCell(repo.name)}**](${repo.html_url})`;
+  const description = escapeCell(override.description || repo.description || 'Public engineering repository.');
+  const artifacts = formatArtifacts(repo, override);
+  return `| ${name} | ${description} | ${artifacts} |`;
 }
 
-function renderRepoCard(repo, override = {}) {
-  const description = override.description || repo.description || 'Mały projekt z labu.';
-  const meta = repoMeta(repo, override).map(escapeHtml).join(' · ');
-  const topics = (repo.topics || []).slice(0, 4);
+function renderTable(title, repos, copy) {
+  if (repos.length === 0) return '';
 
-  const topicLine = topics.length
-    ? `<br /><sub>${topics.map((topic) => `#${escapeHtml(topic)}`).join(' ')}</sub>`
-    : '';
+  const header = [
+    `#### ${title}`,
+    '',
+    '| Repository | Summary | Stack & Artifacts |',
+    '| :--- | :--- | :--- |'
+  ];
 
-  return [
-    '<td width="50%" valign="top">',
-    `  <a href="${repo.html_url}"><strong>${escapeHtml(repo.name)}</strong></a>`,
-    `  <br />${escapeHtml(description)}`,
-    `  <br /><sub>${meta}</sub>${topicLine}`,
-    '</td>'
-  ].join('\n');
-}
-
-function renderTable(repos, copy) {
-  const rows = chunk(repos, 2).map((pair) => {
-    const cells = pair.map((repo) => renderRepoCard(repo, copy.projects?.[repo.name]));
-    if (cells.length === 1) cells.push('<td width="50%" valign="top"></td>');
-    return `<tr>\n${cells.join('\n')}\n</tr>`;
-  });
-
-  return `<table>\n${rows.join('\n')}\n</table>`;
-}
-
-function languageSummary(repos) {
-  const counts = repos.reduce((acc, repo) => {
-    if (!repo.language) return acc;
-    acc.set(repo.language, (acc.get(repo.language) || 0) + 1);
-    return acc;
-  }, new Map());
-
-  return [...counts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, 4)
-    .map(([language]) => language)
-    .join(' · ');
+  const rows = repos.map((repo) => renderRow(repo, copy.projects?.[repo.name]));
+  return [...header, ...rows].join('\n');
 }
 
 function renderSection(repos, copy) {
-  const publicOwnRepos = repos.filter((repo) => !repo.fork && repo.name !== USERNAME);
+  const publicOwnRepos = repos.filter(
+    (repo) =>
+      !repo.fork &&
+      !repo.archived &&
+      repo.size > 0 &&
+      !EXCLUDED_REPOS.has(repo.name)
+  );
+
   const byName = new Map(publicOwnRepos.map((repo) => [repo.name, repo]));
-  const orderedFeatured = (copy.featuredOrder || [])
+  const featured = (copy.featuredOrder || [])
     .map((name) => byName.get(name))
     .filter(Boolean);
 
+  const featuredSet = new Set(featured.map((repo) => repo.name));
   const rest = publicOwnRepos
-    .filter((repo) => !orderedFeatured.some((featured) => featured.name === repo.name))
-    .sort((a, b) => new Date(b.pushed_at || b.updated_at) - new Date(a.pushed_at || a.updated_at));
+    .filter((repo) => !featuredSet.has(repo.name))
+    .sort(
+      (a, b) =>
+        new Date(b.pushed_at || b.updated_at) - new Date(a.pushed_at || a.updated_at)
+    );
 
-  const featured = [...orderedFeatured, ...rest].slice(0, 6);
-  const refreshedAt = new Intl.DateTimeFormat('pl-PL', {
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'Europe/Warsaw'
-  }).format(new Date());
-  const languages = languageSummary(publicOwnRepos) || 'web · produkt · automatyzacje';
+  const ordered = [...featured, ...rest];
 
-  return [
+  const formal = [];
+  const software = [];
+  for (const repo of ordered) {
+    const override = copy.projects?.[repo.name];
+    if (override?.category === 'formal' || (!override?.category && repo.language === 'Lean')) {
+      formal.push(repo);
+    } else {
+      software.push(repo);
+    }
+  }
+
+  const blocks = [
     START,
     '<!-- Generated by scripts/update-profile.mjs -->',
     '',
-    `<p><strong>${publicOwnRepos.length}</strong> publicznych repo · <strong>${languages}</strong> · ${refreshedAt}</p>`,
+    renderTable('Formal Verification & Mathematics', formal, copy),
     '',
-    renderTable(featured, copy),
-    '',
-    `<sub>Forki chowam. Tu pokazuję swoje rzeczy z <a href="https://github.com/${USERNAME}?tab=repositories">GitHuba</a>.</sub>`,
+    renderTable('Software, macOS & Developer Tools', software, copy),
     END
-  ].join('\n');
+  ].filter((block, idx, arr) => !(block === '' && arr[idx - 1] === ''));
+
+  return blocks.join('\n');
 }
 
 const [readme, copyRaw, repos] = await Promise.all([

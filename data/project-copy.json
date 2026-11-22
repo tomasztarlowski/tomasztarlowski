@@ -1,31 +1,54 @@
 {
   "featuredOrder": [
-    "NEWIVVO",
+    "erdos-132-rare-distances",
+    "atiyah-sutcliffe-counterexamples",
+    "malkoun-conjectures-counterexamples",
     "maccleaner-pro",
-    "NTFSonMAC",
-    "WiFi-ESP32--Scanner",
-    "proteaAI"
+    "agent-observatory",
+    "NTFSonMAC"
   ],
   "projects": {
-    "NEWIVVO": {
-      "description": "Tu dłubię przy IVVO: strona, copy, UX i system.",
-      "type": "IVVO"
+    "erdos-132-rare-distances": {
+      "category": "formal",
+      "description": "Unconditional Lean 4 proofs for Erdős Problem #132 (n = 5, 6, Hopf–Pannwitz, g(2) = 5), regular-polygon moment obstructions, and formal-conjectures compatibility bridge.",
+      "stack": "Lean 4 · Mathlib",
+      "linkLabel": "DOI: 10.5281/zenodo.24442667",
+      "linkUrl": "https://doi.org/10.5281/zenodo.24442667"
+    },
+    "atiyah-sutcliffe-counterexamples": {
+      "category": "formal",
+      "description": "Machine-checked counterexamples and interval certificates refuting the Euclidean and Hyperbolic Atiyah–Sutcliffe Conjectures C1, C2, and C3 (n = 5, 36, 57).",
+      "stack": "Lean 4 · Mathlib · mpmath",
+      "linkLabel": "Preprint (PDF)",
+      "linkUrl": "https://github.com/tomasztarlowski/atiyah-sutcliffe-counterexamples/blob/main/paper/atiyah_sutcliffe_counterexamples.pdf"
+    },
+    "malkoun-conjectures-counterexamples": {
+      "category": "formal",
+      "description": "Kernel-verified disproofs of all four Malkoun conjectures (A–D, arXiv:2508.13472), planar tree zeros, and unconditional path positivity.",
+      "stack": "Lean 4 · Mathlib",
+      "linkLabel": "DOI: 10.5281/zenodo.24443725",
+      "linkUrl": "https://doi.org/10.5281/zenodo.24443725"
     },
     "maccleaner-pro": {
-      "description": "Macowa apka do sprzątania dużych plików i dev-śmieci.",
-      "type": "macOS"
+      "category": "software",
+      "description": "Native macOS disk analyzer for large files, SHA-256 duplicates, orphaned app leftovers, and Xcode/Docker caches with safe Trash review.",
+      "stack": "Swift · macOS 13+",
+      "linkLabel": "Releases",
+      "linkUrl": "https://github.com/tomasztarlowski/maccleaner-pro/releases"
+    },
+    "agent-observatory": {
+      "category": "software",
+      "description": "Zero-dependency browser timeline and graph inspector for replaying synthetic multi-agent workflow traces with URL-encoded view state.",
+      "stack": "JavaScript · HTML/CSS",
+      "linkLabel": "Live Demo",
+      "linkUrl": "https://tomasztarlowski.github.io/agent-observatory/"
     },
     "NTFSonMAC": {
-      "description": "Małe narzędzie do NTFS na macOS.",
-      "type": "narzędzie"
-    },
-    "WiFi-ESP32--Scanner": {
-      "description": "ESP32, Wi-Fi i trochę zabawy z siecią.",
-      "type": "hardware"
-    },
-    "proteaAI": {
-      "description": "Prototypy AI i automatyzacje usług.",
-      "type": "AI"
+      "category": "software",
+      "description": "Command-line utility for formatting external USB drives to GPT/UEFI-compatible NTFS on Apple Silicon and Intel Macs with optional read/write mount.",
+      "stack": "Python · macOS CLI",
+      "linkLabel": null,
+      "linkUrl": null
     }
   }
 }
